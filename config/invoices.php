@@ -24,7 +24,7 @@ return [
 
    'decimals' => 2,
 
-   
+
    /*
    |--------------------------------------------------------------------------
    | Default Invoice Logo
@@ -34,7 +34,7 @@ return [
    | You can change it on each invoice individually.
    */
 
-  'logo' => '',
+  'logo' => 'http://localhost/PR/public/assets/images/newlogo.jpg',
 
   /*
   |--------------------------------------------------------------------------
@@ -58,9 +58,10 @@ return [
 
   'business_details' => [
       'name'        => env('APP_NAME', 'My Company'),
-      'phone'       => '9601754565',
+      'phone'       => '8460881660',
       'location'    => 'Daman Road Chala',
       'zip'         => '396191',
+      'GSTN'        => '24AAYFP9153F1ZP',
       'city'        => 'Vapi',
   ],
 
@@ -73,7 +74,7 @@ return [
   | some copyright message or simple legal terms.
   */
 
-  'footnote' => '',
+  'footnote' => 'Precision Lab Copyright @2021',
 
   /*
   |--------------------------------------------------------------------------
@@ -89,17 +90,17 @@ return [
   */
   'tax_rates' => [
     [
-        'name'      => 'SGST',
+        'name'      => 'CGST',
         'tax'       => 6,
         'tax_type'  => 'percentage',
     ],
     [
-      'name'      => 'CGST',
+      'name'      => 'SGST',
       'tax'       => 6,
       'tax_type'  => 'percentage',
-    ],
   ],
-  
+  ],
+
   /*
   | Default Invoice Due Date
   |--------------------------------------------------------------------------
@@ -126,6 +127,6 @@ return [
   | This value is the default header parameter.
   | If true header will be duplicated on each page.
   */
-  'duplicate_header' => false,
+  'duplicate_header' => true,
 
 ];
