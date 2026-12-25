@@ -58,7 +58,6 @@ return [
 
   'business_details' => [
       'name'        => env('APP_NAME', 'My Company'),
-      'id'          => '1234567890',
       'phone'       => '9601754565',
       'location'    => 'Daman Road Chala',
       'zip'         => '396191',
@@ -90,9 +89,14 @@ return [
   */
   'tax_rates' => [
     [
-        'name'      => 'GST',
-        'tax'       => 12,
+        'name'      => 'SGST',
+        'tax'       => 6,
         'tax_type'  => 'percentage',
+    ],
+    [
+      'name'      => 'CGST',
+      'tax'       => 6,
+      'tax_type'  => 'percentage',
     ],
   ],
   

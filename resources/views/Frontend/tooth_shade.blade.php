@@ -95,7 +95,7 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text">Shade Code</span>
                                                 </div>
-                                                <input type="text" class="form-control" value={{$toothshade->shade_code}} name="shade_code">
+                                                <input type="text" class="form-control" value="{{$toothshade->shade_code}}" name="shade_code">
                                             </div>
                                         </div>
                                         </div>
@@ -148,17 +148,5 @@
 @section('script')
 <script src="{{asset('plugins/dropify/js/dropify.min.js')}}"></script>
 <script src="{{asset('assets/pages/jquery.form-upload.init.js')}}"></script>
-<script src="{{asset('plugins/datatables/dataTables.buttons.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.bootstrap4.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/jszip.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/pdfmake.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/vfs_fonts.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.html5.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.print.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.colVis.min.js')}}"></script>
-<!-- Responsive examples -->
-<script src="{{asset('plugins/datatables/dataTables.responsive.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/responsive.bootstrap4.min.js')}}"></script>
-<script src="{{asset('assets/pages/jquery.datatable.init.js')}}"></script>
 
 @stop

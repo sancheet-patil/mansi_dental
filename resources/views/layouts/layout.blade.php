@@ -60,13 +60,16 @@
                         <li class="dropdown">
                             <a class="nav-link dropdown-toggle waves-effect waves-light nav-user" data-toggle="dropdown" href="#" role="button"
                                 aria-haspopup="false" aria-expanded="false">
-                                <img src="../assets/images/users/user-1.png" alt="profile-user" class="rounded-circle" /> 
-                                <span class="ml-1 nav-user-name hidden-sm">Precision-Lab<i class="mdi mdi-chevron-down"></i> </span>
+                                <img src="{{asset('assets/images/users/user-1.png')}}" alt="profile-user" class="rounded-circle" />
+                                <span class="ml-1 nav-user-name hidden-sm">{{ auth()->user()->name ?? 'Precision-Lab' }}<i class="mdi mdi-chevron-down"></i> </span>
                             </a>
                             <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#"><i class="ti-user text-muted mr-2"></i> Profile</a>
-                                <a class="dropdown-item" href="#"><i class="ti-lock text-muted mr-2"></i> Lock screen</a>
-                                <div class="dropdown-divider mb-0"></div>
+                                <span class="dropdown-item-text text-muted small">{{ auth()->user()->email ?? '' }}</span>
+                                <div class="dropdown-divider"></div>
+                                <form method="post" action="{{ route('logout') }}" class="mb-0">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item"><i class="ti-power-off text-muted mr-2"></i> Logout</button>
+                                </form>
                             </div>
                         </li>
                     </ul><!--end topbar-nav-->
@@ -128,60 +131,81 @@
                 <!-- Page Content-->
                 <div class="page-content">
                     <div class="container-fluid">
+                        @if (session('error'))
+                            <div class="alert alert-danger mt-3 mb-0">{{ session('error') }}</div>
+                        @endif
+                        @if ($errors->any())
+                            <div class="alert alert-danger mt-3 mb-0">
+                                <strong>Please fix the following:</strong>
+                                <ul class="mb-0">
+                                    @foreach ($errors->all() as $message)
+                                        <li>{{ $message }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
                         @yield('frontend')
                     </div>
                 </div>
             </div>
 
-        <!-- jQuery  -->
+        <!-- Core libraries (jQuery loaded once, before any plugin) -->
         <script src="{{asset('assets/js/jquery.min.js')}}"></script>
+        <script src="{{asset('assets/js/jquery-ui.min.js')}}"></script>
         <script src="{{asset('assets/js/bootstrap.bundle.min.js')}}"></script>
         <script src="{{asset('assets/js/metismenu.min.js')}}"></script>
         <script src="{{asset('assets/js/waves.js')}}"></script>
         <script src="{{asset('assets/js/feather.min.js')}}"></script>
         <script src="{{asset('assets/js/jquery.slimscroll.min.js')}}"></script>
-        <script src="{{asset('assets/js/jquery-ui.min.js')}}"></script>
-
-        @yield('script')
-
         <script src="{{asset('plugins/moment/moment.js')}}"></script>
-        <script src="{{asset('plugins/apexcharts/apexcharts.min.js')}}"></script>
-        <script src="{{asset('plugins/jvectormap/jquery-jvectormap-2.0.2.min.js')}}"></script>
-        <script src="{{asset('plugins/jvectormap/jquery-jvectormap-world-mill-en.js')}}"></script>
-        <script src="{{asset('plugins/flot-chart/jquery.canvaswrapper.js')}}"></script>
-        <script src="{{asset('plugins/flot-chart/jquery.colorhelpers.js')}}"></script>
-        <script src="{{asset('plugins/flot-chart/jquery.flot.js')}}"></script>        
-        <script src="{{asset('plugins/flot-chart/jquery.flot.saturated.js')}}"></script>
-        <script src="{{asset('plugins/flot-chart/jquery.flot.browser.js')}}"></script>
-        <script src="{{asset('plugins/flot-chart/jquery.flot.drawSeries.js')}}"></script> 
-        <script src="{{asset('plugins/flot-chart/jquery.flot.uiConstants.js')}}"></script>
-        <script src="{{asset('plugins/flot-chart/jquery.flot-dataType.js')}}"></script>
-        <script src="{{asset('assets/pages/jquery.crm_dashboard.init.js')}}"></script>
+        <script src="{{asset('plugins/select2/select2.min.js')}}"></script>
+
+        <!-- DataTables: search, sorting, pagination, export -->
+        <script src="{{asset('plugins/datatables/jquery.dataTables.min.js')}}"></script>
+        <script src="{{asset('plugins/datatables/dataTables.bootstrap4.min.js')}}"></script>
+        <script src="{{asset('plugins/datatables/dataTables.buttons.min.js')}}"></script>
+        <script src="{{asset('plugins/datatables/buttons.bootstrap4.min.js')}}"></script>
+        <script src="{{asset('plugins/datatables/jszip.min.js')}}"></script>
+        <script src="{{asset('plugins/datatables/pdfmake.min.js')}}"></script>
+        <script src="{{asset('plugins/datatables/vfs_fonts.js')}}"></script>
+        <script src="{{asset('plugins/datatables/buttons.html5.min.js')}}"></script>
+        <script src="{{asset('plugins/datatables/buttons.print.min.js')}}"></script>
+        <script src="{{asset('plugins/datatables/buttons.colVis.min.js')}}"></script>
+        <script src="{{asset('plugins/datatables/dataTables.responsive.min.js')}}"></script>
+        <script src="{{asset('plugins/datatables/responsive.bootstrap4.min.js')}}"></script>
 
         <!-- App js -->
         <script src="{{asset('assets/js/app.js')}}"></script>
-        <!----Script for drop box-->
-        <script src="{{asset('assets/pages/jquery.forms-advanced.js')}}"></script>
-        <script src="{{asset('plugins/select2/select2.min.js')}}"></script>
-        <script src="{{asset('assets/js/jquery.min.js')}}"></script>
-        <script src="{{asset('assets/js/jquery-ui.min.js')}}"></script>
-        <script src="{{asset('assets/js/bootstrap.bundle.min.js')}}"></script>
-        <script src="{{asset('assets/js/metismenu.min.js')}}"></script>
-        <script src="{{asset('assets/js/waves.js')}}"></script>
-        <script src="{{asset('assets/js/feather.min.js')}}"></script>
-        <script src="{{asset('assets/js/jquery.slimscroll.min.js')}}"></script> 
 
-        <script src="{{asset('plugins/datatables/dataTables.buttons.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.bootstrap4.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/jszip.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/pdfmake.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/vfs_fonts.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.html5.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.print.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.colVis.min.js')}}"></script>
-<!-- Responsive examples -->
-<script src="{{asset('plugins/datatables/dataTables.responsive.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/responsive.bootstrap4.min.js')}}"></script>
-<script src="{{asset('assets/pages/jquery.datatable.init.js')}}"></script>    
+        @yield('script')
+
+        <script>
+            $(function () {
+                // List tables: search box, column sorting, 25 rows per page, export buttons.
+                $('#datatable-buttons').each(function () {
+                    if ($.fn.dataTable.isDataTable(this)) return;
+                    var lastCol = $(this).find('thead th').length - 1;
+                    var table = $(this).DataTable({
+                        pageLength: 25,
+                        lengthMenu: [10, 25, 50, 100],
+                        order: [],
+                        columnDefs: [{ orderable: false, searchable: false, targets: lastCol }],
+                        buttons: [
+                            { extend: 'excel', exportOptions: { columns: ':not(:last-child)' } },
+                            { extend: 'pdf', exportOptions: { columns: ':not(:last-child)' } },
+                            { extend: 'print', exportOptions: { columns: ':not(:last-child)' } }
+                        ],
+                        language: { search: '', searchPlaceholder: 'Search…' }
+                    });
+                    table.buttons().container().appendTo($(this).closest('.dataTables_wrapper').find('.col-md-6:eq(0)'));
+                });
+
+                // Searchable dropdowns (select2) inside modals need the modal as parent.
+                $('select.select2').each(function () {
+                    var $modal = $(this).closest('.modal');
+                    $(this).select2({ width: '100%', dropdownParent: $modal.length ? $modal : $(document.body) });
+                });
+            });
+        </script>
     </body>
 </html>

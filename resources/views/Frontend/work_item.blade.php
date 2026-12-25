@@ -99,7 +99,7 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text">Work Name</span>
                                                 </div>
-                                                <input type="text" class="form-control" value={{$workitem->work_item}} name="work_item">
+                                                <input type="text" class="form-control" value="{{$workitem->work_item}}" name="work_item">
                                             </div>
                                         </div>
                                         <div class="form-group">
@@ -107,7 +107,7 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text">Price</span>
                                                 </div>
-                                                <input type="text" class="form-control" value={{$workitem->price}} name="price">
+                                                <input type="text" class="form-control" value="{{$workitem->price}}" name="price">
                                             </div>
                                         </div>
                                         <div class="form-group">
@@ -115,7 +115,7 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text">Warranty</span>
                                                 </div>
-                                                <input type="text" class="form-control" value={{$workitem->warranty_period}} name="warranty_period">
+                                                <input type="text" class="form-control" value="{{$workitem->warranty_period}}" name="warranty_period">
                                             </div>
                                         </div>
                                         </div>
@@ -184,17 +184,5 @@
 @section('script')
 <script src="{{asset('plugins/dropify/js/dropify.min.js')}}"></script>
 <script src="{{asset('assets/pages/jquery.form-upload.init.js')}}"></script>
-<script src="{{asset('plugins/datatables/dataTables.buttons.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.bootstrap4.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/jszip.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/pdfmake.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/vfs_fonts.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.html5.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.print.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.colVis.min.js')}}"></script>
-<!-- Responsive examples -->
-<script src="{{asset('plugins/datatables/dataTables.responsive.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/responsive.bootstrap4.min.js')}}"></script>
-<script src="{{asset('assets/pages/jquery.datatable.init.js')}}"></script>
 
 @stop

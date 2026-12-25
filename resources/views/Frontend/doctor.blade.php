@@ -102,8 +102,8 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text">First and Last Name</span>
                                                 </div>
-                                                <input type="text" class="form-control" value="{{$doctor->FirstName}}" name="first_name">
-                                                <input type="text" class="form-control" value="{{$doctor->LastName}}" name="last_name">
+                                                <input type="text" class="form-control" value="{{ $doctor->FirstName }}" name="first_name">
+                                                <input type="text" class="form-control" value="{{ $doctor->LastName }}" name="last_name">
                                             </div>
                                         </div>
                                         <div class="form-group">
@@ -119,7 +119,7 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text">Address</span>
                                                 </div>
-                                                <input type="text" class="form-control" value="{{$doctor->Address}}" name="address">
+                                                <input type="text" class="form-control" value="{{$doctor->Address}}" name="address" required>
                                             </div>
                                         </div>
                                         <div class="form-group">
@@ -127,7 +127,7 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text">Phone Number</span>
                                                 </div>
-                                                <input type="text" class="form-control" value="{{$doctor->PhoneNumber}}" name="phone_number">
+                                                <input type="text" class="form-control" value="{{$doctor->PhoneNumber}}" name="phone_number" required>
                                             </div>
                                         </div>
                                     </div>
@@ -156,13 +156,13 @@
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text">Date From</span>
                                             </div>
-                                            <input class="form-control" type="datetime-local" value="2011-08-19T13:45:00" name="dateFrom">
+                                            <input class="form-control" type="datetime-local" value="{{ now()->startOfMonth()->format('Y-m-d\TH:i') }}" name="dateFrom" required>
                                         </div>
                                         <div class="form-group">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text">Date To</span>
                                             </div>
-                                            <input class="form-control" type="datetime-local" value="2011-08-19T13:45:00" name="dateTo">
+                                            <input class="form-control" type="datetime-local" value="{{ now()->endOfDay()->format('Y-m-d\TH:i') }}" name="dateTo" required>
                                         </div>
                                     </div>
                                     <div class="modal-footer">
@@ -198,8 +198,8 @@
                     <div class="input-group-prepend">
                         <span class="input-group-text">First and Last Name</span>
                     </div>
-                    <input type="text" class="form-control" name="first_name">
-                    <input type="text" class="form-control" name="last_name">
+                    <input type="text" class="form-control" name="first_name" required>
+                    <input type="text" class="form-control" name="last_name" required>
                 </div>
             </div>
             <div class="form-group">
@@ -207,7 +207,7 @@
                     <div class="input-group-prepend">
                         <span class="input-group-text">Clinic Name</span>
                     </div>
-                    <input type="text" class="form-control" name="clinic_name">
+                    <input type="text" class="form-control" name="clinic_name" required>
                 </div>
             </div>
             <div class="form-group">
@@ -215,7 +215,7 @@
                     <div class="input-group-prepend">
                         <span class="input-group-text">Address</span>
                     </div>
-                    <input type="text" class="form-control" name="address">
+                    <input type="text" class="form-control" name="address" required>
                 </div>
             </div>
             <div class="form-group">
@@ -223,7 +223,7 @@
                     <div class="input-group-prepend">
                         <span class="input-group-text">Phone Number</span>
                     </div>
-                    <input type="text" class="form-control" name="phone_number">
+                    <input type="text" class="form-control" name="phone_number" required>
                 </div>
             </div>
                 <div class="form-group">
@@ -249,17 +249,5 @@
 <script src="{{asset('plugins/dropify/js/dropify.min.js')}}"></script>
 <script src="{{asset('assets/pages/jquery.form-upload.init.js')}}"></script>
 <script src="{{asset('plugins/sweet-alert2/sweetalert2.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/dataTables.buttons.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.bootstrap4.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/jszip.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/pdfmake.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/vfs_fonts.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.html5.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.print.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/buttons.colVis.min.js')}}"></script>
-<!-- Responsive examples -->
-<script src="{{asset('plugins/datatables/dataTables.responsive.min.js')}}"></script>
-<script src="{{asset('plugins/datatables/responsive.bootstrap4.min.js')}}"></script>
-<script src="{{asset('assets/pages/jquery.datatable.init.js')}}"></script>
 
 @stop

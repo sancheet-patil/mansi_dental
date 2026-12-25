@@ -1,132 +1,101 @@
 @extends('layouts.layout')
 @section('frontend')
-<div class="page-wrapper">
-    <!-- Page Content-->
-    <div class="page-content">
-        <div class="container-fluid">
-            <!-- Page-Title -->
-            <div class="row">
-                <div class="col-sm-12">
-                    <div class="page-title-box">
-                        <h4 class="page-title">New Work For Patient</h4>
-                    </div><!--end page-title-box-->
-                </div><!--end col-->
-            </div>
-            <div class="card">
-                <div class="card-body bootstrap-select-1">
-                    <form action="{{route('patient.save')}}" method="post" enctype="multipart/form-data">
-                        @csrf
-                            <div class="form-group">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text">Patient Name</span>
-                                    </div>
-                                    <input type="text" class="form-control" name="patient_name">
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text">Age</span>
-                                    </div>
-                                    <input type="text" class="form-control" name="age">
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <select class="select2 form-control mb-3 custom-select" name="doctor_id" style="width: 100%; height:36px;">
-                                <option>Select Reffered Doctor</option>
-                                <?php
-                                    $doctors = App\Models\doctors::all()->sortby('FirstName');
-                                ?>
-                                @foreach ($doctors as $doctor)
-                                    <option value="{{$doctor->id}}">{{$doctor->FirstName}} {{$doctor->LastName}}</option>
-                                @endforeach
-                                </select>
-                            </div>                                    
-                            <div class="form-group">
-                                <select class="select2 mb-3 select2-multiple" style="width: 100%" name="tooth_number[]" multiple="multiple" size="10" data-placeholder="Select Tooth Number">
-                                    <optgroup label="Quadrent 1">
-                                        <option value="11">1</option>
-                                        <option value="12">2</option>
-                                        <option value="13">3</option>
-                                        <option value="14">4</option>
-                                        <option value="15">5</option>
-                                        <option value="16">6</option>
-                                        <option value="17">7</option>
-                                        <option value="18">8</option>
-                                    </optgroup>
-                                    <optgroup label="Quadrent 2">
-                                        <option value="21">1</option>
-                                        <option value="22">2</option>
-                                        <option value="23">3</option>
-                                        <option value="24">4</option>
-                                        <option value="25">5</option>
-                                        <option value="26">6</option>
-                                        <option value="27">7</option>
-                                        <option value="28">8</option>
-                                    </optgroup>
-                                    <optgroup label="Quadrent 3">
-                                        <option value="31">1</option>
-                                        <option value="32">2</option>
-                                        <option value="33">3</option>
-                                        <option value="34">4</option>
-                                        <option value="35">5</option>
-                                        <option value="36">6</option>
-                                        <option value="37">7</option>
-                                        <option value="38">8</option>
-                                    </optgroup>
-                                    <optgroup label="Quadrent 4">
-                                        <option value="41">1</option>
-                                        <option value="42">2</option>
-                                        <option value="43">3</option>
-                                        <option value="44">4</option>
-                                        <option value="45">5</option>
-                                        <option value="46">6</option>
-                                        <option value="47">7</option>
-                                        <option value="48">8</option>
-                                </select> 
-                            </div>                                                
-                            <div class="form-group">
-                                <select class="select2 form-control mb-3 custom-select" name="work_item_id" style="width: 100%; height:36px;">
-                                <option>Select Work Item</option>
-                                <?php
-                                    $work_items = App\Models\work_item::all()->sortby('work_item');
-                                ?>
-                                @foreach ($work_items as $item)
-                                    <option value="{{$item->id}}">{{$item->work_item}}</option>
-                                @endforeach
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <select class="select2 form-control mb-3 custom-select" name="abutments" style="width: 100%; height:36px;">
-                                <option value="NONE">Select Abutments (If Any)</option>
-                                <option value="Joint">Joint</option>
-                                <option value="Separate">Separate</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <select class="select2 form-control mb-3 custom-select" name="shade_id" style="width: 100%; height:36px;">
-                                <option>Select Shade</option>
-                                <?php
-                                    $Shades = App\Models\tooth_shade::all()->sortby('shade_code');
-                                ?>
-                                @foreach ($Shades as $item)
-                                    <option value="{{$item->id}}">{{$item->shade_code}}</option>
-                                @endforeach
-                                </select>
-                            </div>
-                            <button type="submit" class="btn btn-primary">Generate QrCode</button>
-                    </form>
-                </div>
-            </div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-title-box">
+            <h4 class="page-title">New Work For Patient</h4>
         </div>
     </div>
 </div>
 
-@endsection
-@section('script')
-<!-- Plugins js -->
-<script src="{{asset('plugins/daterangepicker/daterangepicker.js')}}"></script>
-<script src="{{asset('plugins/select2/select2.min.js')}}"></script>
-<script src="{{asset('assets/pages/jquery.forms-advanced.js')}}"></script>
+@if ($doctors->isEmpty() || $workItems->isEmpty() || $shades->isEmpty())
+    <div class="alert alert-warning">
+        Before adding a patient, please create at least one
+        @if ($doctors->isEmpty()) <a href="{{ route('doctor.list') }}">doctor</a>@endif
+        @if ($workItems->isEmpty()) <a href="{{ route('work_item.list') }}">work item</a>@endif
+        @if ($shades->isEmpty()) <a href="{{ route('tooth_shade.list') }}">shade</a>@endif.
+    </div>
+@endif
+
+<div class="card">
+    <div class="card-body bootstrap-select-1">
+        <form action="{{ route('patient.save') }}" method="post">
+            @csrf
+            <div class="form-row">
+                <div class="form-group col-md-8">
+                    <label for="patient_name">Patient name</label>
+                    <input id="patient_name" type="text" class="form-control @error('patient_name') is-invalid @enderror"
+                           name="patient_name" value="{{ old('patient_name') }}" required maxlength="255">
+                    @error('patient_name')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+                <div class="form-group col-md-4">
+                    <label for="age">Age</label>
+                    <input id="age" type="number" min="0" max="150" class="form-control @error('age') is-invalid @enderror"
+                           name="age" value="{{ old('age') }}" required>
+                    @error('age')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Referred doctor</label>
+                <select class="select2 form-control" name="doctor_id" required data-placeholder="Select referred doctor">
+                    <option value="">Select referred doctor</option>
+                    @foreach ($doctors as $doctor)
+                        <option value="{{ $doctor->id }}" @if(old('doctor_id') == $doctor->id) selected @endif>{{ $doctor->full_name }} — {{ $doctor->ClinicName }}</option>
+                    @endforeach
+                </select>
+                @error('doctor_id')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+            </div>
+
+            <div class="form-group">
+                <label>Tooth numbers</label>
+                <select class="select2 select2-multiple" name="tooth_number[]" multiple="multiple" required data-placeholder="Select tooth numbers">
+                    @foreach ([1, 2, 3, 4] as $quadrant)
+                        <optgroup label="Quadrant {{ $quadrant }}">
+                            @foreach (range(1, 8) as $tooth)
+                                @php $code = $quadrant * 10 + $tooth; @endphp
+                                <option value="{{ $code }}" @if(in_array($code, (array) old('tooth_number', []))) selected @endif>{{ $code }}</option>
+                            @endforeach
+                        </optgroup>
+                    @endforeach
+                </select>
+                @error('tooth_number')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label>Work item</label>
+                    <select class="select2 form-control" name="work_item_id" required>
+                        <option value="">Select work item</option>
+                        @foreach ($workItems as $item)
+                            <option value="{{ $item->id }}" @if(old('work_item_id') == $item->id) selected @endif>{{ $item->work_item }} ({{ $item->warranty_period }} yr warranty)</option>
+                        @endforeach
+                    </select>
+                    @error('work_item_id')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+                </div>
+                <div class="form-group col-md-4">
+                    <label>Abutments</label>
+                    <select class="select2 form-control" name="abutments">
+                        <option value="NONE">None</option>
+                        <option value="Joint" @if(old('abutments') === 'Joint') selected @endif>Joint</option>
+                        <option value="Separate" @if(old('abutments') === 'Separate') selected @endif>Separate</option>
+                    </select>
+                </div>
+                <div class="form-group col-md-4">
+                    <label>Shade</label>
+                    <select class="select2 form-control" name="shade_id" required>
+                        <option value="">Select shade</option>
+                        @foreach ($shades as $item)
+                            <option value="{{ $item->id }}" @if(old('shade_id') == $item->id) selected @endif>{{ $item->shade_code }}</option>
+                        @endforeach
+                    </select>
+                    @error('shade_id')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="fa fa-qrcode mr-1"></i> Save &amp; Download QR Code</button>
+            <a href="{{ route('patient.list') }}" class="btn btn-light ml-2">Go to patient list</a>
+        </form>
+    </div>
+</div>
 @endsection
