@@ -34,7 +34,7 @@ return [
    | You can change it on each invoice individually.
    */
 
-  'logo' => 'http://localhost/PR/public/assets/images/newlogo.jpg',
+  'logo' => public_path('assets/images/newlogo.jpg'),
 
   /*
   |--------------------------------------------------------------------------
